@@ -9,3 +9,8 @@ def read_root():
 @app.get("/auth/me")
 def read_auth_me():
     return {"status": "Hello World"}
+
+@app.post("/auth/me")
+async def auth_me(request: Request):
+    user = request.headers.get("user", "desconhecido")
+    return {"user": user, "ping": "pong"}
